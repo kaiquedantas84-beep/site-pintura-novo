@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinturas & Grafiato | Portfólio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="bg-slate-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter">PG <span class="text-blue-400">Pinturas</span></h1>
+            <a href="/login" class="text-xs opacity-50">Admin</a>
+        </div>
+    </nav>
+
+    <header class="py-16 bg-white text-center border-b">
+        <h2 class="text-4xl font-extrabold text-slate-900">Transformando Ambientes</h2>
+        <p class="mt-4 text-gray-600">Especialista em Pinturas residenciais e Grafiato de alto padrão.</p>
+    </header>
+
+    <main class="container mx-auto py-12 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for work in works %}
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition">
+                <img src="{{ work.image_url }}" alt="{{ work.title }}" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <span class="text-blue-600 text-xs font-bold uppercase">{{ work.category }}</span>
+                    <h3 class="text-lg font-semibold">{{ work.title }}</h3>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <a href="https://wa.me/SEUNUMERO" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.89-11.891 11.89-2.003 0-3.976-.505-5.717-1.46l-6.289 1.679zm6.204-3.655l.345.205c1.455.864 3.13 1.32 4.851 1.32 5.176 0 9.391-4.213 9.391-9.391 0-2.505-.975-4.859-2.746-6.632-1.77-1.773-4.125-2.749-6.636-2.749-5.176 0-9.391 4.214-9.391 9.392 0 1.834.534 3.623 1.546 5.182l.226.348-1.011 3.692 3.784-.977z"/></svg>
+    </a>
+</body>
+</html>
